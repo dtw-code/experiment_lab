@@ -20,7 +20,7 @@ import uuid
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import flags, knobs
+from . import experiments, flags, knobs
 
 
 def make_traits(rng: random.Random) -> dict:
@@ -53,6 +53,12 @@ def simulate_learner(rng: random.Random, *, resolve=flags.resolve_identity, arm_
             seen.append(("streak_reminder", str(arm)))
             fire("streak_reminder", str(arm), "daily_return")
             fire("streak_reminder", str(arm), "streak_continued")
+
+    if visit("lesson"):                                     # E4 lesson_loading (the mean metric)
+        arm = arm_of(resolved, "lesson_loading", uid, traits)
+        if arm is not None:
+            seen.append(("lesson_loading", str(arm)))
+            emit("lesson_load_ms", uid, experiments.lesson_loading_ms(arm, rng), traits)
 
     if visit("help"):                                       # E3 help_widget
         arm = arm_of(resolved, "help_widget", uid, traits)

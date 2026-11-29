@@ -98,8 +98,10 @@ def lesson():
     for i in range(8):
         st.caption(f"Card {i + 1}/8")
 
-    # E4 lesson_loading -> control (eager) won; load time is fixed at 1500 ms.
-    load_ms = 1500
+    # E4 lesson_loading -> SEVERE_HARM. Primary metric lesson_load_ms is the MEAN of a numeric value.
+    load_arm = arm("lesson_loading")
+    st.caption(f"Content loading: {load_arm}")
+    load_ms = experiments.lesson_loading_ms(load_arm)
     if st.button("Start lesson") and first_time("lesson_load_ms"):
         flags.track_event("lesson_load_ms", ss.uid, load_ms, traits)
     if st.button("Finish lesson"):

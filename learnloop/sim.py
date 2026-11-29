@@ -67,11 +67,6 @@ def simulate_learner(rng: random.Random, *, resolve=flags.resolve_identity, arm_
             seen.append(("help_widget", str(arm)))
             fire("help_widget", str(arm), "support_ticket_opened")
 
-    if visit("pricing"):                                    # E1 pricing_layout
-        arm = arm_of(resolved, "pricing_layout", uid, traits)
-        if arm is not None:
-            seen.append(("pricing_layout", str(arm)))
-            fire("pricing_layout", str(arm), "subscription_started")
 
     return seen
 

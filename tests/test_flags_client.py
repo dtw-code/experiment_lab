@@ -52,9 +52,9 @@ def test_every_experiment_flag_defaults_to_its_control_arm():
         assert served.value == control, f"{name} must default to control, not a variant"
 
 
-def test_the_four_experiment_flags_are_the_ones_the_console_runs():
+def test_the_three_experiment_flags_are_the_ones_the_console_runs():
     assert set(flags.EXPERIMENT_FLAGS) == {
-        "pricing_layout", "help_widget", "lesson_loading", "streak_reminder"}
+        "help_widget", "lesson_loading", "streak_reminder"}
 
 
 def test_plain_flag_defaults_are_served_as_declared():
@@ -69,7 +69,6 @@ def test_an_unknown_flag_is_off_with_no_value():
 
 # ---- offline behaviour -------------------------------------------------------------------------
 def test_reading_an_experiment_flag_offline_serves_control():
-    assert flags.read_experiment_flag("pricing_layout", "uid-1") == (True, "monthly_first")
     assert flags.read_experiment_flag("lesson_loading", "uid-1") == (True, "eager")
 
 
@@ -89,7 +88,7 @@ def test_resolving_an_identity_offline_yields_nothing():
 
 
 def test_arm_of_without_a_resolved_identity_serves_control():
-    assert flags.arm_of(None, "pricing_layout", "uid-1") == "monthly_first"
+    assert flags.arm_of(None, "help_widget", "uid-1") == "link"
 
 
 # ---- parse_int ---------------------------------------------------------------------------------

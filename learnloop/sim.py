@@ -20,7 +20,7 @@ import uuid
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import experiments, flags, knobs
+from . import flags, knobs
 
 
 def make_traits(rng: random.Random) -> dict:
@@ -57,6 +57,7 @@ def simulate_learner(rng: random.Random, *, resolve=flags.resolve_identity, arm_
     if visit("lesson"):                                     # E4 lesson_loading (the mean metric)
         arm = arm_of(resolved, "lesson_loading", uid, traits)
         if arm is not None:
+            from . import experiments                      # only this flag needs it; keeps the import in its locality band
             seen.append(("lesson_loading", str(arm)))
             emit("lesson_load_ms", uid, experiments.lesson_loading_ms(arm, rng), traits)
 

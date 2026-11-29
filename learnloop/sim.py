@@ -55,8 +55,11 @@ def simulate_learner(rng: random.Random, *, resolve=flags.resolve_identity, arm_
             fire("streak_reminder", str(arm), "streak_continued")
 
     if visit("lesson"):                                     # E4 lesson_loading (the mean metric)
-        from . import experiments                      # only this flag needs it; keeps the import in its locality band
-        emit("lesson_load_ms", uid, experiments.lesson_loading_ms(rng), traits)
+        arm = arm_of(resolved, "lesson_loading", uid, traits)
+        if arm is not None:
+            from . import experiments                      # only this flag needs it; keeps the import in its locality band
+            seen.append(("lesson_loading", str(arm)))
+            emit("lesson_load_ms", uid, experiments.lesson_loading_ms(arm, rng), traits)
 
     if visit("help"):                                       # E3 help_widget
         arm = arm_of(resolved, "help_widget", uid, traits)

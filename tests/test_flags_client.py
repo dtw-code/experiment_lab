@@ -52,9 +52,9 @@ def test_every_experiment_flag_defaults_to_its_control_arm():
         assert served.value == control, f"{name} must default to control, not a variant"
 
 
-def test_the_four_experiment_flags_are_the_ones_the_console_runs():
+def test_the_five_experiment_flags_are_the_ones_the_console_runs():
     assert set(flags.EXPERIMENT_FLAGS) == {
-        "pricing_layout", "quiz_timer", "help_widget", "streak_reminder"}
+        "pricing_layout", "quiz_timer", "help_widget", "lesson_loading", "streak_reminder"}
 
 
 def test_plain_flag_defaults_are_served_as_declared():
@@ -70,6 +70,7 @@ def test_an_unknown_flag_is_off_with_no_value():
 # ---- offline behaviour -------------------------------------------------------------------------
 def test_reading_an_experiment_flag_offline_serves_control():
     assert flags.read_experiment_flag("pricing_layout", "uid-1") == (True, "monthly_first")
+    assert flags.read_experiment_flag("lesson_loading", "uid-1") == (True, "eager")
 
 
 def test_reading_a_plain_flag_offline_serves_its_default():

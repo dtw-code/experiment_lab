@@ -54,11 +54,10 @@ def test_every_experiment_flag_is_reachable_from_the_simulator():
     assert {flag for flag, _ in fake.exposures} == set(knobs.EXPERIMENTS)
 
 
-def test_a_learner_not_enrolled_produces_no_exposure_and_no_experiment_events():
+def test_a_learner_not_enrolled_produces_no_exposure_and_no_events():
     fake = drive({name: None for name in knobs.EXPERIMENTS}, users=50)
     assert fake.exposures == []
-    # lesson_load_ms is no longer an experiment, so it is still emitted
-    assert all(event == "lesson_load_ms" for event, _ in fake.events)
+    assert fake.events == []
 
 
 def test_only_the_metrics_the_lab_declares_are_ever_sent():
@@ -69,7 +68,7 @@ def test_only_the_metrics_the_lab_declares_are_ever_sent():
 
 
 def test_the_mean_metric_always_carries_a_numeric_value():
-    fake = drive({}, users=200)
+    fake = drive({"lesson_loading": "prefetch"}, users=200)
     values = [v for event, v in fake.events if event == "lesson_load_ms"]
     assert values and all(isinstance(v, int) and v >= 100 for v in values)
 
@@ -77,6 +76,17 @@ def test_the_mean_metric_always_carries_a_numeric_value():
 def test_occurrence_metrics_carry_no_value():
     fake = drive({}, users=200)
     assert all(v is None for event, v in fake.events if event != "lesson_load_ms")
+
+
+def test_a_slower_arm_reports_higher_load_times():
+    eager = drive({"lesson_loading": "eager"}, users=250)
+    prefetch = drive({"lesson_loading": "prefetch"}, users=250)
+
+    def mean(fake):
+        vals = [v for e, v in fake.events if e == "lesson_load_ms"]
+        return sum(vals) / len(vals)
+
+    assert mean(prefetch) > mean(eager) * 1.3
 
 
 def test_page_visit_rates_are_valid_probabilities():

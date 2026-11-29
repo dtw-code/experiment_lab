@@ -33,6 +33,12 @@ PAGE_VISIT_RATE = {"home": 1.0, "pricing": 0.85, "lesson": 0.9, "quiz": 0.85, "h
 LOWER_IS_BETTER = {"support_ticket_opened"}
 
 EXPERIMENTS = {
+    # E1 pricing_layout -> WINNER. Primary: subscription_started (occurrence, up).
+    # 0.20 -> 0.32 is a +60% relative lift; at ~1,250 per arm the interval sits well clear of zero.
+    "pricing_layout": {
+        "monthly_first": {"subscription_started": 0.20},   # control
+        "annual_first": {"subscription_started": 0.32},    # the winner
+    },
     # E3 help_widget -> SYSTEMIC_FAILURE. Primary: support_ticket_opened (occurrence, DOWN), declared
     # a failure_rate with abs_ceiling 0.05. Both arms sit near 0.21, so CONTROL breaches the ceiling
     # too and a rollback would not help - which is exactly what SYSTEMIC_FAILURE means.

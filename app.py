@@ -135,8 +135,9 @@ def quiz():
 
 
 def pricing():
+    # E1 pricing_layout -> WINNER. Primary metric subscription_started.
     st.subheader("Go Pro")
-    for name, price in [("Annual (save 27%)", 79), ("Monthly", 9)]:
+    for name, price in experiments.pricing_layout_tiers(arm("pricing_layout")):
         if st.button(f"Subscribe - {name}: ${price}") and first_time("subscription_started"):
             flags.track_event("subscription_started", ss.uid, None, traits)
 

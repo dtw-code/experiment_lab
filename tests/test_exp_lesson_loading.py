@@ -46,7 +46,7 @@ def test_the_variant_worsens_by_more_than_the_severe_bar():
 
 
 def test_the_spread_is_tight_enough_for_the_interval_to_exclude_zero():
-    assert knobs.LOAD_TIME_SPREAD <= 0.35
+    assert experiments.LOAD_TIME_SPREAD <= 0.35
 
 
 # ---- the page --------------------------------------------------------------------------------

@@ -69,8 +69,6 @@ EXPERIMENTS = {
     },
 }
 
-LOAD_TIME_SPREAD = 0.25    # load time standard deviation as a share of the arm's average
-
 
 def outcome_table(experiment: str, arm: str) -> dict:
     """Metric table for an arm; an unknown arm falls back to the first (control) entry."""

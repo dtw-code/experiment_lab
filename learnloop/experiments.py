@@ -9,8 +9,6 @@ Nothing here reads a flag or sends an event. `app.py` reads the flag and passes 
 """
 from __future__ import annotations
 
-from . import knobs
-
 # --- E1 pricing_layout -- WINNER -------------------------------------------------------------------
 # Control `monthly_first` shows the monthly plan first; `annual_first` leads with the annual plan.
 # Conversion event: subscription_started (occurrence, higher is better).
@@ -61,6 +59,7 @@ LOAD_TIME_SPREAD = 0.25    # load time standard deviation as a share of the arm'
 
 def lesson_loading_ms(arm, rng: random.Random | None = None) -> int:
     """One learner's load time in ms: the arm's average, jittered, never below 100."""
+    from . import knobs                                   # only this flag reads the knob table
     avg = knobs.outcome_table("lesson_loading", str(arm))["lesson_load_ms_avg"]
     if rng is None:
         return int(avg)

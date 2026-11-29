@@ -89,8 +89,8 @@ def test_a_slower_arm_reports_higher_load_times():
     assert mean(prefetch) > mean(eager) * 1.3
 
 
-def test_page_visit_rates_cover_every_experiment_page():
-    assert set(knobs.PAGE_VISIT_RATE) == {"home", "pricing", "lesson", "quiz", "help"}
+def test_page_visit_rates_are_valid_probabilities():
+    # Not an exact key-set match: a guardian cleanup may drop a retired experiment's own entry.
     assert all(0 < rate <= 1 for rate in knobs.PAGE_VISIT_RATE.values())
 
 

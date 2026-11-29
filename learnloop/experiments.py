@@ -52,21 +52,6 @@ def help_widget_hint(arm) -> str | None:
     return HELP_WIDGET_HINTS.get(str(arm))
 
 
-# --- E4 lesson_loading -- SEVERE_HARM, on the MEAN metric ------------------------------------------
-# Control `eager` loads every card up front; `prefetch` also warms the NEXT lesson, which makes this
-# one noticeably slower. Conversion event: lesson_load_ms (MEAN of a numeric value, LOWER is better).
-import random                                             # only this flag's jitter needs it
-LOAD_TIME_SPREAD = 0.25    # load time standard deviation as a share of the arm's average
-
-
-def lesson_loading_ms(arm, rng: random.Random | None = None) -> int:
-    """One learner's load time in ms: the arm's average, jittered, never below 100."""
-    avg = knobs.outcome_table("lesson_loading", str(arm))["lesson_load_ms_avg"]
-    if rng is None:
-        return int(avg)
-    return max(100, round(rng.gauss(avg, avg * LOAD_TIME_SPREAD)))
-
-
 # --- E5 streak_reminder -- INCONCLUSIVE ------------------------------------------------------------
 # Control `none` shows nothing; `gentle` shows an encouraging nudge. The effect is real but tiny, and
 # the experiment carries TWO goal metrics with neither named primary in the guardian's policy, so no

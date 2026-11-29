@@ -67,26 +67,11 @@ def test_only_the_metrics_the_lab_declares_are_ever_sent():
     assert {event for event, _ in fake.events} <= allowed
 
 
-def test_the_mean_metric_always_carries_a_numeric_value():
-    fake = drive({"lesson_loading": "prefetch"}, users=200)
-    values = [v for event, v in fake.events if event == "lesson_load_ms"]
-    assert values and all(isinstance(v, int) and v >= 100 for v in values)
-
 
 def test_occurrence_metrics_carry_no_value():
     fake = drive({}, users=200)
     assert all(v is None for event, v in fake.events if event != "lesson_load_ms")
 
-
-def test_a_slower_arm_reports_higher_load_times():
-    eager = drive({"lesson_loading": "eager"}, users=250)
-    prefetch = drive({"lesson_loading": "prefetch"}, users=250)
-
-    def mean(fake):
-        vals = [v for e, v in fake.events if e == "lesson_load_ms"]
-        return sum(vals) / len(vals)
-
-    assert mean(prefetch) > mean(eager) * 1.3
 
 
 def test_page_visit_rates_cover_every_experiment_page():

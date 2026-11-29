@@ -53,13 +53,6 @@ EXPERIMENTS = {
         "link": {"support_ticket_opened": 0.22},           # control, already over the ceiling
         "chat_hint": {"support_ticket_opened": 0.21},      # no real change
     },
-    # E4 lesson_loading -> SEVERE_HARM, and the one MEAN metric in the lab.
-    # Primary: lesson_load_ms (mean of a numeric event value, DOWN). 1500 -> 2400 ms is a 60%
-    # worsening, far past the 25% bar, with an interval nowhere near zero.
-    "lesson_loading": {
-        "eager": {"lesson_load_ms_avg": 1500},             # control
-        "prefetch": {"lesson_load_ms_avg": 2400},          # severely slower
-    },
     # E5 streak_reminder -> INCONCLUSIVE. Two goal metrics, daily_return and streak_continued, and
     # policy.yaml deliberately names NEITHER as primary. The lifts are also genuinely small (+5% and
     # +3%), so even with a primary named this would not clear 0.95.
@@ -68,8 +61,6 @@ EXPERIMENTS = {
         "gentle": {"daily_return": 0.315, "streak_continued": 0.412},   # a nudge, barely
     },
 }
-
-LOAD_TIME_SPREAD = 0.25    # load time standard deviation as a share of the arm's average
 
 
 def outcome_table(experiment: str, arm: str) -> dict:

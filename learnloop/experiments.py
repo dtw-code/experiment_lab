@@ -9,8 +9,6 @@ Nothing here reads a flag or sends an event. `app.py` reads the flag and passes 
 """
 from __future__ import annotations
 
-import random
-
 from . import knobs
 
 # --- E1 pricing_layout -- WINNER -------------------------------------------------------------------
@@ -52,18 +50,6 @@ HELP_WIDGET_HINTS = {
 def help_widget_hint(arm) -> str | None:
     """The extra self-service hint this arm shows above the support link, or None for control."""
     return HELP_WIDGET_HINTS.get(str(arm))
-
-
-# --- E4 lesson_loading -- SEVERE_HARM, on the MEAN metric ------------------------------------------
-# Control `eager` loads every card up front; `prefetch` also warms the NEXT lesson, which makes this
-# one noticeably slower. Conversion event: lesson_load_ms (MEAN of a numeric value, LOWER is better).
-
-def lesson_loading_ms(arm, rng: random.Random | None = None) -> int:
-    """One learner's load time in ms: the arm's average, jittered, never below 100."""
-    avg = knobs.outcome_table("lesson_loading", str(arm))["lesson_load_ms_avg"]
-    if rng is None:
-        return int(avg)
-    return max(100, round(rng.gauss(avg, avg * knobs.LOAD_TIME_SPREAD)))
 
 
 # --- E5 streak_reminder -- INCONCLUSIVE ------------------------------------------------------------

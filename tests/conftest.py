@@ -25,7 +25,7 @@ def arm(monkeypatch):
     """Serve a chosen arm for one experiment flag; every other flag keeps its control default.
 
         def test_x(arm, app):
-            arm("pricing_layout", "annual_first")
+            arm("quiz_timer", "30")
             at = app().run()
     """
     def serve(name: str, value):

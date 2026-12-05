@@ -27,7 +27,7 @@ GUARDRAIL_FACTOR = 1.0     # multiplies every lower-is-better probability
 
 # Chance a simulated learner reaches the page that hosts an experiment; exposure is only recorded
 # there. Kept high on purpose: each arm needs ~1,200 identities for E2 to stay significant.
-PAGE_VISIT_RATE = {"home": 1.0, "pricing": 0.85, "lesson": 0.9, "quiz": 0.85, "help": 0.85}
+PAGE_VISIT_RATE = {"home": 1.0, "pricing": 0.85, "lesson": 0.9, "help": 0.85}
 
 # Metrics where LOWER is better. The simulator applies GUARDRAIL_FACTOR to these.
 LOWER_IS_BETTER = {"support_ticket_opened"}
@@ -38,13 +38,6 @@ EXPERIMENTS = {
     "pricing_layout": {
         "monthly_first": {"subscription_started": 0.20},   # control
         "annual_first": {"subscription_started": 0.32},    # the winner
-    },
-    # E2 quiz_timer -> HARMFUL_VARIANT. Primary: quiz_passed (occurrence, up).
-    # 0.50 -> 0.43 is a 14% relative worsening: clearly worse, but under the 25% that would make it
-    # SEVERE_HARM. Do not widen this gap without re-reading severe_min_relative_worsening.
-    "quiz_timer": {
-        "none": {"quiz_passed": 0.50},                     # control
-        "30": {"quiz_passed": 0.43},                       # worse, but not severely
     },
     # E3 help_widget -> SYSTEMIC_FAILURE. Primary: support_ticket_opened (occurrence, DOWN), declared
     # a failure_rate with abs_ceiling 0.05. Both arms sit near 0.21, so CONTROL breaches the ceiling

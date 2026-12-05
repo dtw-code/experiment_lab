@@ -9,20 +9,6 @@ Nothing here reads a flag or sends an event. `app.py` reads the flag and passes 
 """
 from __future__ import annotations
 
-# --- E1 pricing_layout -- WINNER -------------------------------------------------------------------
-# Control `monthly_first` shows the monthly plan first; `annual_first` leads with the annual plan.
-# Conversion event: subscription_started (occurrence, higher is better).
-PRICING_LAYOUTS = {
-    "monthly_first": [("Monthly", 9), ("Annual", 79)],
-    "annual_first": [("Annual (save 27%)", 79), ("Monthly", 9)],
-}
-
-
-def pricing_layout_tiers(arm) -> list[tuple[str, int]]:
-    """The plan buttons, in the order this arm shows them. An unknown arm falls back to control."""
-    return PRICING_LAYOUTS.get(str(arm), PRICING_LAYOUTS["monthly_first"])
-
-
 # --- E3 help_widget -- SYSTEMIC_FAILURE ------------------------------------------------------------
 # Control `link` is a plain "Contact support" link; `chat_hint` adds a nudge to reread the lesson.
 # Conversion event: support_ticket_opened (occurrence, LOWER is better, and it has an absolute

@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 # The experiment flags, one running Flagsmith experiment each. The default value IS the control
 # arm, so an app with no network behaves exactly like the control group.
 EXPERIMENT_FLAGS = {
-    "pricing_layout": "monthly_first",   # E1 -> WINNER
     "help_widget": "link",               # E3 -> SYSTEMIC_FAILURE
     "streak_reminder": "none",           # E5 -> INCONCLUSIVE
 }
